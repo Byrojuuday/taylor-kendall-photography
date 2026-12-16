@@ -1116,9 +1116,28 @@ a {
 
 .form-note {
   max-width: 28rem;
+  margin: 0 0 1rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.45;
+  color: var(--black);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form .btn:disabled,
+.contact-form .btn:disabled:hover {
+  background: var(--ivy);
+  border-color: transparent;
+  color: var(--white);
+  opacity: 0.55;
+  cursor: wait;
 }
 
 .btn {
