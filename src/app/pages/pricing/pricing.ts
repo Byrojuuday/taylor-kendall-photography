@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { externalLinks, photos } from '../../shared/assets';
+import { photos } from '../../shared/assets';
+import { siteContent } from '../../shared/content';
 import { PhotoFrame } from '../../shared/photo-frame/photo-frame';
 
 @Component({
@@ -8,6 +9,6 @@ import { PhotoFrame } from '../../shared/photo-frame/photo-frame';
   templateUrl: './pricing.html',
 })
 export class PricingPage {
+  protected readonly copy = siteContent.pricing;
   protected readonly hero = photos.pricingHero;
-  protected readonly email = externalLinks.email;
 }

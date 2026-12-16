@@ -1,14 +1,17 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { homePhotos, type PhotoSlot } from '../../shared/assets';
+import { BackToTop } from '../../shared/back-to-top/back-to-top';
+import { siteContent } from '../../shared/content';
 import { PhotoFrame } from '../../shared/photo-frame/photo-frame';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, PhotoFrame],
+  imports: [RouterLink, PhotoFrame, BackToTop],
   templateUrl: './home.html',
 })
 export class HomePage {
+  protected readonly copy = siteContent.home;
   protected readonly hero = homePhotos.cake;
 
   protected readonly galleryLeft: PhotoSlot[] = [

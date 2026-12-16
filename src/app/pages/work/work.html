@@ -1,61 +1,34 @@
 <article class="page">
-  <header class="page-intro">
-    <p class="eyebrow">Work</p>
-    <h1 class="headline">wedding gallery</h1>
-    <p class="lede">
-      Weddings, documented as they happen. Ceremonies, portraits, and the hours that follow,
-      gathered into one gallery.
+  <header class="page-intro work-intro">
+    <p class="work-intro__label">{{ copy.label }}</p>
+    <h1 class="work-intro__title">{{ copy.headline }}</h1>
+    <p class="work-intro__lede">{{ copy.lede }}</p>
+    <p class="work-intro__email">
+      <a [href]="'mailto:' + copy.email">{{ copy.email }}</a>
     </p>
-    <div class="actions">
-      <a class="btn" routerLink="/contact">Book now</a>
-      <a class="btn" [href]="youtube" target="_blank" rel="noopener noreferrer">View on YouTube</a>
-    </div>
+    <a class="btn" [href]="youtube" target="_blank" rel="noopener noreferrer">{{ copy.watch }}</a>
   </header>
 
-  <div class="split">
-    <div class="split__col">
-      @for (photo of openingLeft; track photo.id) {
-        <app-photo-frame
-          [label]="photo.label"
-          [path]="photo.path"
-          [ratio]="photo.ratio"
-          [tone]="photo.tone"
-        />
-      }
-    </div>
-    <div class="split__col">
-      @for (photo of openingRight; track photo.id) {
-        <app-photo-frame
-          [label]="photo.label"
-          [path]="photo.path"
-          [ratio]="photo.ratio"
-          [tone]="photo.tone"
-        />
-      }
-    </div>
-  </div>
+  <!-- Video block removed from the page. A video carousel may come later. -->
 
-  <figure class="feature">
-    <app-photo-frame
-      label="Couple at the cake table"
-      [path]="feature"
-      ratio="3 / 2"
-      [tone]="2"
-    />
-    <figcaption class="feature__caption">
-      <p>John &amp; Jane Doe got married in Cincinnati, Ohio.</p>
-      <a class="btn" [href]="youtube" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-    </figcaption>
-  </figure>
-
-  <div class="pair-grid">
-    @for (photo of pairs; track photo.id) {
-      <app-photo-frame
-        [label]="photo.label"
-        [path]="photo.path"
-        [ratio]="photo.ratio"
-        [tone]="photo.tone"
-      />
+  <div
+    class="work-gallery"
+    [style.grid-template-columns]="'repeat(' + columns().length + ', minmax(0, 1fr))'"
+  >
+    @for (column of columns(); track $index) {
+      <div class="work-gallery__col">
+        @for (photo of column; track photo.id) {
+          <app-photo-frame
+            [label]="photo.label"
+            [path]="photo.path"
+            [ratio]="photo.ratio"
+            [tone]="photo.tone"
+            [focus]="photo.focus ?? 'center'"
+            [loading]="$index < 2 ? 'eager' : 'lazy'"
+          />
+        }
+      </div>
     }
   </div>
+  <app-back-to-top />
 </article>

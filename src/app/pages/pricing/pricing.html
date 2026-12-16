@@ -1,32 +1,36 @@
-<article class="page">
+<article class="page page--stack">
   <div class="frame-hero">
     <app-photo-frame
       label="Leaving the church doors"
       [path]="hero"
-      ratio="16 / 9"
+      ratio="3970 / 2880"
       [tone]="3"
-      [image]="false"
+      loading="eager"
     />
   </div>
 
-  <section class="pricing-copy">
-    <p class="eyebrow">
-      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M8 1.2 9.6 6H14.6L10.6 8.8 12.1 13.6 8 10.8 3.9 13.6 5.4 8.8 1.4 6H6.4Z"
-        />
-      </svg>
-      Photo + Video
+  <header class="pricing-intro">
+    <p class="pricing-intro__label">{{ copy.label }}</p>
+    <h1 class="pricing-intro__title">{{ copy.headline }}</h1>
+
+    <p class="pricing-lead">{{ copy.packageLead }}</p>
+    <ul class="pricing-list">
+      @for (item of copy.packageItems; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+    <p class="pricing-total">{{ copy.total }}</p>
+
+    <p class="pricing-lead">{{ copy.addOnsLead }}</p>
+    <ul class="pricing-list">
+      @for (item of copy.addOns; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+
+    <p class="pricing-note">{{ copy.quote }}</p>
+    <p class="pricing-email">
+      <a [href]="'mailto:' + copy.email">{{ copy.email }}</a>
     </p>
-    <h1 class="headline">starting at $6,000</h1>
-    <p class="lede">
-      Photo and film coverage for the wedding day, told in a documentary style. The collection is
-      shaped around your timeline, from the first preparations to the last dance.
-    </p>
-    <p class="lede">
-      For a personal quote, please contact us at:
-      <a class="text-link" [href]="'mailto:' + email">{{ email }}</a>
-    </p>
-  </section>
+  </header>
 </article>
