@@ -8,27 +8,16 @@
       [tone]="2"
       captionAlign="end"
     />
-    <a class="scroll-cue" href="#story">
-      <span class="sr-only">Scroll to the story</span>
-      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-        <path
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.2"
-          d="M3 6l5 5 5-5"
-        />
-      </svg>
-    </a>
   </div>
 
-  <section id="story" class="center-block">
-    <p class="kicker">your story:</p>
-    <h1 class="headline">honestly documented &amp; beautifully told</h1>
-    <p class="lede">
-      We photograph and film weddings the way they actually unfold. No posing line and no
-      performance. Just the people you love, kept honest and close.
-    </p>
-    <a class="btn" routerLink="/contact">Book your wedding</a>
+  <section id="story" class="center-block home-title">
+    <p class="home-kicker">{{ copy.kicker }}</p>
+    <h1 class="home-headline">{{ copy.headline }}</h1>
+    <p class="home-subhead">{{ copy.subhead }}</p>
+    @for (paragraph of copy.paragraphs; track paragraph) {
+      <p class="home-copy">{{ paragraph }}</p>
+    }
+    <a class="btn" routerLink="/contact">{{ copy.book }}</a>
   </section>
 
   <div class="split">
@@ -54,12 +43,16 @@
     </div>
   </div>
 
-  <section class="center-block">
-    <p class="lede">
-      A wedding gallery is a record of the day as it was lived. Processions, speeches, dances,
-      and the quiet minutes in between.
-    </p>
-    <a class="btn" routerLink="/work">See our work</a>
+  <section class="center-block home-doc">
+    <h2 class="home-doc__title">{{ copy.galleryTitle }}</h2>
+    <p class="home-copy">{{ copy.galleryNote }}</p>
+    <p class="home-doc__lead">{{ copy.galleryPose }}</p>
+    <ul class="home-doc__list">
+      @for (point of copy.galleryPoints; track point) {
+        <li>{{ point }}</li>
+      }
+    </ul>
+    <a class="btn" routerLink="/work">{{ copy.seeWork }}</a>
   </section>
 
   <div class="split split--story">
@@ -84,4 +77,12 @@
       }
     </div>
   </div>
+
+  <section class="center-block home-close">
+    <h2 class="home-doc__title">{{ copy.closeTitle }}</h2>
+    <p class="home-close__copy">{{ copy.closeNote }}</p>
+    <a class="btn" routerLink="/contact">{{ copy.checkDate }}</a>
+  </section>
+
+  <app-back-to-top />
 </article>

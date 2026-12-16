@@ -1,10 +1,11 @@
-<div class="photo-frame__canvas">
+<div class="photo-frame__canvas" [style.border-width]="borderWidth()">
   @if (image() && !missing()) {
     <img
       class="photo-frame__image"
       [src]="path()"
       [alt]="label()"
       [attr.loading]="loading()"
+      [style.object-position]="focus()"
       decoding="async"
       (error)="onError()"
     />

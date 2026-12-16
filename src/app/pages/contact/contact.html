@@ -1,20 +1,20 @@
-<article class="page">
+<article class="page page--stack">
   <div class="frame-hero">
     <app-photo-frame
       label="Bride with the wedding party"
       [path]="hero"
-      ratio="16 / 9"
+      ratio="3 / 2"
       [tone]="1"
-      [image]="false"
+      loading="eager"
     />
   </div>
 
   <section class="contact-copy">
-    <p class="kicker">Book your wedding</p>
-    <h1 class="headline">responses within 48 hours</h1>
-    <p class="lede">
-      Use the contact form below, or send an email to:
-      <a class="text-link" [href]="'mailto:' + email">{{ email }}</a>
+    <p class="contact-copy__label">{{ copy.label }}</p>
+    <h1 class="contact-copy__title">{{ copy.headline }}</h1>
+    <p class="contact-copy__lede">{{ copy.lede }}</p>
+    <p class="contact-copy__email">
+      <a [href]="'mailto:' + copy.introEmail">{{ copy.introEmail }}</a>
     </p>
   </section>
 
@@ -25,52 +25,148 @@
     (ngSubmit)="onSubmit(contactForm)"
     novalidate
   >
-    <h2 class="form-title">Contact form</h2>
+    <h2 class="type-h2">{{ copy.formTitle }}</h2>
 
     <div class="field">
-      <label class="field__label" for="name">name</label>
-      <input id="name" name="name" ngModel required autocomplete="name" />
-      @if (attempted() && contactForm.controls['name']?.invalid) {
-        <p class="field__error">required</p>
+      <label class="field__label" for="first-name">
+        {{ copy.firstName }}
+        <span class="field__required">{{ copy.requiredMark }}</span>
+      </label>
+      <input
+        id="first-name"
+        name="firstName"
+        ngModel
+        required
+        autocomplete="given-name"
+        [placeholder]="copy.firstNamePlaceholder"
+        [attr.aria-invalid]="attempted() && contactForm.controls['firstName']?.invalid"
+        [attr.aria-describedby]="attempted() && contactForm.controls['firstName']?.invalid ? 'first-name-error' : null"
+      />
+      @if (attempted() && contactForm.controls['firstName']?.invalid) {
+        <p class="field__error" id="first-name-error" role="alert">{{ copy.requiredError }}</p>
       }
     </div>
 
     <div class="field">
-      <label class="field__label" for="email">email</label>
-      <input id="email" name="email" type="email" ngModel required email autocomplete="email" />
+      <label class="field__label" for="last-name">
+        {{ copy.lastName }}
+        <span class="field__required">{{ copy.requiredMark }}</span>
+      </label>
+      <input
+        id="last-name"
+        name="lastName"
+        ngModel
+        required
+        autocomplete="family-name"
+        [placeholder]="copy.lastNamePlaceholder"
+        [attr.aria-invalid]="attempted() && contactForm.controls['lastName']?.invalid"
+        [attr.aria-describedby]="attempted() && contactForm.controls['lastName']?.invalid ? 'last-name-error' : null"
+      />
+      @if (attempted() && contactForm.controls['lastName']?.invalid) {
+        <p class="field__error" id="last-name-error" role="alert">{{ copy.requiredError }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="fiance">{{ copy.fiance }}</label>
+      <input id="fiance" name="fiance" ngModel autocomplete="off" [placeholder]="copy.fiancePlaceholder" />
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="email">
+        {{ copy.email }}
+        <span class="field__required">{{ copy.requiredMark }}</span>
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        ngModel
+        required
+        email
+        autocomplete="email"
+        [placeholder]="copy.emailPlaceholder"
+        [attr.aria-invalid]="attempted() && contactForm.controls['email']?.invalid"
+        [attr.aria-describedby]="attempted() && contactForm.controls['email']?.invalid ? 'email-error' : null"
+      />
       @if (attempted() && contactForm.controls['email']?.invalid) {
-        <p class="field__error">
-          {{ contactForm.controls['email']?.errors?.['required'] ? 'required' : 'enter a valid email' }}
+        <p class="field__error" id="email-error" role="alert">
+          {{ contactForm.controls['email']?.errors?.['required'] ? copy.requiredError : copy.emailError }}
         </p>
       }
     </div>
 
     <div class="field">
       <label class="field__label" for="wedding-date">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-          <rect x="2" y="3.2" width="12" height="10.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" />
-          <path fill="none" stroke="currentColor" stroke-width="1.2" d="M2 6.4h12M5.2 2v2.4M10.8 2v2.4" />
-        </svg>
-        wedding date
+        {{ copy.date }}
+        <span class="field__required">{{ copy.requiredMark }}</span>
       </label>
-      <input id="wedding-date" name="weddingDate" type="date" ngModel autocomplete="off" />
+      <div class="date-field" [class.is-filled]="!!weddingDateLabel()">
+        <input
+          id="wedding-date"
+          name="weddingDate"
+          type="date"
+          ngModel
+          required
+          autocomplete="off"
+          [attr.aria-invalid]="attempted() && contactForm.controls['weddingDate']?.invalid"
+          [attr.aria-describedby]="attempted() && contactForm.controls['weddingDate']?.invalid ? 'date-error' : null"
+          (ngModelChange)="onWeddingDate($event)"
+        />
+        @if (weddingDateLabel()) {
+          <span class="date-field__value">{{ weddingDateLabel() }}</span>
+        }
+      </div>
+      @if (attempted() && contactForm.controls['weddingDate']?.invalid) {
+        <p class="field__error" id="date-error" role="alert">{{ copy.requiredError }}</p>
+      }
     </div>
 
     <div class="field">
-      <label class="field__label" for="message">message</label>
-      <textarea id="message" name="message" rows="4" ngModel required></textarea>
-      @if (attempted() && contactForm.controls['message']?.invalid) {
-        <p class="field__error">required</p>
+      <label class="field__label" for="referral">
+        {{ copy.referral }}
+        <span class="field__required">{{ copy.requiredMark }}</span>
+      </label>
+      <select
+        id="referral"
+        name="referral"
+        ngModel
+        required
+        [attr.aria-invalid]="attempted() && contactForm.controls['referral']?.invalid"
+        [attr.aria-describedby]="attempted() && contactForm.controls['referral']?.invalid ? 'referral-error' : null"
+      >
+        <option value="" disabled>{{ copy.referralPlaceholder }}</option>
+        @for (option of copy.referralOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (attempted() && contactForm.controls['referral']?.invalid) {
+        <p class="field__error" id="referral-error" role="alert">{{ copy.requiredError }}</p>
       }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="priority">{{ copy.priority }}</label>
+      <textarea id="priority" name="priority" rows="4" ngModel [placeholder]="copy.priorityPlaceholder"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="message">{{ copy.message }}</label>
+      <textarea id="message" name="message" rows="4" ngModel [placeholder]="copy.messagePlaceholder"></textarea>
     </div>
 
     @if (acknowledged()) {
       <p class="form-note" role="status">
-        This form does not send email yet. Please write to
-        <a class="text-link" [href]="'mailto:' + email">{{ email }}</a>.
+        {{ copy.notSent }}
+        <a class="type-link" [href]="'mailto:' + email">{{ email }}</a>.
       </p>
     } @else {
-      <button class="btn btn--solid" type="submit">Send</button>
+      <button class="btn btn--fill btn--send" type="submit">
+        {{ copy.send }}
+        <svg class="btn__send-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.3" d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+        </svg>
+      </button>
     }
   </form>
 </article>

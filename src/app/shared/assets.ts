@@ -1,8 +1,6 @@
 /**
  * Photographs are the original files in public/assets/images.
  * Paths are served from the site root. Originals are not renamed or copied.
- *
- * about/hazy.JPG and about/sami.JPG open as solid black frames and are unused.
  */
 const home = 'assets/images/home';
 const work = 'assets/images/work';
@@ -57,20 +55,25 @@ export const workPhotos = {
 
 export const aboutPhotos = {
   taylor: `${about}/profile-picture.jpg`,
+  kaleb: `${about}/kaleb-profile.png`,
   balcony: `${about}/me-smilling.jpg`,
   stringLights: `${about}/reception.jpg`,
   cats: `${about}/the-girls.jpg`,
   lawn: `${about}/wedding2.jpg`,
+  suitcase: `${about}/hazy.JPG`,
+  pinkCat: `${about}/sami.JPG`,
 } as const;
+
+const shared = 'assets/images/shared';
 
 export const photos = {
-  pricingHero: 'assets/images/pricing/church-exit.jpg',
-  contactHero: 'assets/images/contact/celebration.jpg',
+  pricingHero: `${shared}/PricingPage.jpg`,
+  contactHero: `${shared}/Contact.jpg`,
 } as const;
 
-/** Instagram and YouTube URLs are not in the design reference. */
 export const externalLinks = {
-  instagram: 'https://www.instagram.com/',
+  instagram: 'https://www.instagram.com/kendallweddings/',
+  /** Temporary destination for the Work page button until a film URL is provided. */
   youtube: 'https://www.youtube.com/',
   email: 'kendallpictures@pm.me',
 } as const;
@@ -81,4 +84,5 @@ export interface PhotoSlot {
   path: string;
   ratio: string;
   tone: number;
+  focus?: string;
 }
